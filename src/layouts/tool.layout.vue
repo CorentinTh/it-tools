@@ -5,12 +5,19 @@ import type { HeadObject } from '@vueuse/head';
 
 import BaseLayout from './base.layout.vue';
 import FavoriteButton from '@/components/FavoriteButton.vue';
+import ToolSeoGuide from '@/components/ToolSeoGuide.vue';
 import type { Tool } from '@/tools/tools.types';
 
 const route = useRoute();
 
 const head = computed<HeadObject>(() => ({
   title: `${route.meta.name} - WowToolbar`,
+  link: [
+    {
+      rel: 'canonical',
+      href: `https://wowtoolbar.com${route.path}`,
+    },
+  ],
   meta: [
     {
       name: 'description',
@@ -19,6 +26,18 @@ const head = computed<HeadObject>(() => ({
     {
       name: 'keywords',
       content: ((route.meta.keywords ?? []) as string[]).join(','),
+    },
+    {
+      property: 'og:title',
+      content: `${route.meta.name} - WowToolbar`,
+    },
+    {
+      property: 'og:description',
+      content: route.meta?.description as string,
+    },
+    {
+      property: 'og:url',
+      content: `https://wowtoolbar.com${route.path}`,
     },
   ],
 }));
@@ -55,6 +74,8 @@ const toolDescription = computed<string>(() => t(`tools.${i18nKey.value}.descrip
     <div class="tool-content">
       <slot />
     </div>
+
+    <ToolSeoGuide :path="route.path" />
   </BaseLayout>
 </template>
 

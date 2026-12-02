@@ -5,6 +5,7 @@ import { parse } from 'yaml';
 const projectRoot = process.cwd();
 const distDirectory = join(projectRoot, 'dist');
 const toolsDirectory = join(projectRoot, 'src', 'tools');
+const guidesFile = join(projectRoot, 'src', 'content', 'tool-guides.json');
 const siteUrl = 'https://wowtoolbar.com';
 
 const escapeHtml = (value) =>
@@ -110,10 +111,20 @@ function addPrerenderStyles(html) {
       .seo-prerendered-content { max-width: 1080px; margin: 0 auto; padding: 64px 24px; color: #dcefeb; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
       .seo-prerendered-content h1 { max-width: 850px; margin: 12px 0 20px; font: 700 clamp(2.25rem, 6vw, 4.75rem)/1.02 system-ui, sans-serif; letter-spacing: -0.05em; }
       .seo-prerendered-content h2 { margin-top: 48px; font: 650 1.25rem/1.3 system-ui, sans-serif; }
+      .seo-prerendered-content h3 { margin: 0 0 12px; font: 650 1rem/1.3 system-ui, sans-serif; }
       .seo-prerendered-content p { max-width: 760px; color: #8ba3aa; font: 400 1rem/1.7 system-ui, sans-serif; }
       .seo-prerendered-content .eyebrow { color: #54f5c4; letter-spacing: .08em; }
       .seo-prerendered-content ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; padding: 0; list-style: none; }
       .seo-prerendered-content a { display: block; padding: 12px 14px; color: #bfffea; background: #0d1b1f; border: 1px solid #19353b; border-radius: 8px; text-decoration: none; }
+      .seo-guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 28px; }
+      .seo-guide-card { padding: 20px; background: #0a171b; border: 1px solid #19353b; border-radius: 10px; }
+      .seo-guide-card ol, .seo-guide-card ul { display: block; padding-left: 20px; list-style: initial; }
+      .seo-guide-card li { margin: 8px 0; color: #8ba3aa; font: 400 1rem/1.55 system-ui, sans-serif; }
+      .seo-guide-card dl { margin: 0; }
+      .seo-guide-card dt { margin-top: 12px; color: #54f5c4; font: 700 .75rem/1.4 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+      .seo-guide-card dd { margin: 5px 0 0; color: #8ba3aa; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .seo-faq details { max-width: 760px; border-top: 1px solid #19353b; }
+      .seo-faq summary { padding: 16px 0; cursor: pointer; font: 600 1rem/1.4 system-ui, sans-serif; }
       body { margin: 0; background: #071014; }
     </style>`;
 
@@ -154,12 +165,60 @@ function renderHome(tools) {
   </main>`;
 }
 
-function renderTool(tool, relatedTools) {
+function renderGuide(guide) {
+  if (!guide) {
+    return '';
+  }
+
+  const steps = guide.howTo.map((step) => `<li>${escapeHtml(step)}</li>`).join('');
+  const useCases = guide.useCases.map((useCase) => `<li>${escapeHtml(useCase)}</li>`).join('');
+  const faq = guide.faq
+    .map(
+      (item) => `<details>
+        <summary>${escapeHtml(item.question)}</summary>
+        <p>${escapeHtml(item.answer)}</p>
+      </details>`,
+    )
+    .join('');
+
+  return `<section aria-label="Tool guide">
+    <h2>About this tool</h2>
+    <p>${escapeHtml(guide.intro)}</p>
+    <div class="seo-guide-grid">
+      <article class="seo-guide-card">
+        <h3>How to use it</h3>
+        <ol>${steps}</ol>
+      </article>
+      <article class="seo-guide-card">
+        <h3>${escapeHtml(guide.example.title)}</h3>
+        <dl>
+          <dt>Input</dt><dd><code>${escapeHtml(guide.example.input)}</code></dd>
+          <dt>Result</dt><dd><code>${escapeHtml(guide.example.output)}</code></dd>
+        </dl>
+      </article>
+      <article class="seo-guide-card">
+        <h3>Common uses</h3>
+        <ul>${useCases}</ul>
+      </article>
+      <article class="seo-guide-card">
+        <h3>Privacy</h3>
+        <p>${escapeHtml(guide.privacy)}</p>
+      </article>
+    </div>
+    <div class="seo-faq">
+      <h2>Frequently asked questions</h2>
+      ${faq}
+    </div>
+  </section>`;
+}
+
+function renderTool(tool, relatedTools, guide) {
   return `<main class="seo-prerendered-content">
     <p class="eyebrow">WOWTOOLBAR / ${escapeHtml(tool.slug.toUpperCase())}</p>
     <h1>${escapeHtml(tool.title)}</h1>
     <p>${escapeHtml(tool.description)}</p>
     <p>The interactive tool loads in your browser. No account is required.</p>
+    ${renderGuide(guide)}
     <nav aria-label="Related developer tools">
       <h2>Related tools</h2>
       <ul>${renderLinks(relatedTools)}</ul>
@@ -214,6 +273,7 @@ function renderSitemap(paths) {
 }
 
 const tools = await loadTools();
+const guides = JSON.parse(await readFile(guidesFile, 'utf8'));
 const baseHtml = addPrerenderStyles(await readFile(join(distDirectory, 'index.html'), 'utf8'));
 
 const homeHtml = injectContent(
@@ -233,7 +293,7 @@ for (const tool of tools) {
       description: tool.description,
       canonical: tool.path,
     }),
-    renderTool(tool, relatedToolsFor(tool, tools)),
+    renderTool(tool, relatedToolsFor(tool, tools), guides[tool.path]),
   );
 
   await writeRoute(tool.path, html);
