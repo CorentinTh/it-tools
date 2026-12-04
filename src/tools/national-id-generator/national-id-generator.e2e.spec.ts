@@ -6,7 +6,7 @@ test.describe('Tool - National ID generator', () => {
   });
 
   test('Has correct title', async ({ page }) => {
-    await expect(page).toHaveTitle('NationalID generator - IT Tools');
+    await expect(page).toHaveTitle('National ID generator - IT Tools');
   });
 
   test('Clicking Generate produces a visible formatted SSIN', async ({ page }) => {
@@ -20,14 +20,16 @@ test.describe('Tool - National ID generator', () => {
     // Enable fictitious toggle
     await page.locator('.n-switch').click();
     // Select female so serial >= 900
-    await page.getByText('— Random —').click();
-    await page.getByText('Female').click();
+    await page.getByText('Random', { exact: true }).click();
+    await page.getByText('Female', { exact: true }).click();
 
     await page.getByRole('button', { name: 'Generate' }).click();
 
     const rawInput = page.locator('input[readonly]').nth(1);
+    await expect(rawInput).toHaveValue(/^\d{11}$/);
     const raw = await rawInput.inputValue();
     const serial = Number(raw.slice(6, 9));
     expect(serial).toBeGreaterThanOrEqual(900);
+    expect(serial % 2).toBe(0);
   });
 });
