@@ -33,6 +33,7 @@ docker run -d --name it-tools --restart unless-stopped -p 8080:80 ghcr.io/corent
 **Other solutions:**
 
 - [Cloudron](https://www.cloudron.io/store/tech.ittools.cloudron.html)
+- [Spring Winter](https://springwinter.dev/) (in your own AWS account): create a web server from the public image `corentinth/it-tools:latest`, with port `80` and health path `/`
 - [Tipi](https://www.runtipi.io/docs/apps-available)
 - [Unraid](https://unraid.net/community/apps?q=it-tools)
 
