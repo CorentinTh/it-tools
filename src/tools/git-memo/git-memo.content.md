@@ -1,241 +1,243 @@
+# Git Cheatsheet
+
 ## Configuration
 
-Set your global identity
+Set your global config:
 
-```shell
-git config --global user.name "Your Name"
-git config --global user.email "you@example.com"
+```bash
+git config --global user.name "[name]"
+git config --global user.email "[email]"
 ```
 
-List your Git configuration
+Check your Git configuration:
 
-```shell
+```bash
 git config --list
 ```
 
 ## Get started
 
-Initialize a repository in the current directory
+Create a Git repository:
 
-```shell
+```bash
 git init
 ```
 
-Clone an existing repository
+Clone an existing Git repository:
 
-```shell
+```bash
 git clone [url]
 ```
 
-Check the state of your working tree and staging area
+Check the current status:
 
-```shell
+```bash
 git status
 ```
 
 ## Staging and committing
 
-Stage all changes in the current directory and its subdirectories
+Add all changes to staging:
 
-```shell
+```bash
 git add .
 ```
 
-Stage a specific file
+Add a specific file to staging:
 
-```shell
+```bash
 git add [file]
 ```
 
-Commit staged changes
+Commit staged changes:
 
-```shell
-git commit -m "commit message"
+```bash
+git commit -m "[commit message]"
 ```
 
-Commit modifications and deletions to tracked files
+Commit all tracked changes:
 
-```shell
-git commit -am "commit message"
+```bash
+git commit -am "[commit message]"
 ```
 
-`-am` does not include new, untracked files. Stage those with `git add` first.
+> **Note:** `-am` does not include new files. Use `git add` first to include them.
 
-Amend the previous commit without changing its message
+Add new modifications to the last commit without changing its message:
 
-```shell
+```bash
 git commit --amend --no-edit
 ```
 
-`--amend` replaces the previous commit with a new one. Avoid amending commits that have already been shared.
+> **Note:** `--amend` replaces the last commit with an updated one. Avoid using it on commits already shared with others.
 
 ## Branching
 
-List local branches
+List local branches:
 
-```shell
+```bash
 git branch
 ```
 
-Create a branch
+Create a new branch:
 
-```shell
+```bash
 git branch [branch-name]
 ```
 
-Switch to a branch
+Switch to another branch:
 
-```shell
+```bash
 git switch [branch-name]
 ```
 
-Create and switch to a new branch
+Create and switch to a new branch:
 
-```shell
+```bash
 git switch -c [branch-name]
 ```
 
-Rename the current branch
+Rename the current branch:
 
-```shell
+```bash
 git branch -m [new-name]
 ```
 
-Delete a merged branch
+Delete a merged branch:
 
-```shell
+```bash
 git branch -d [branch-name]
 ```
 
-Force-delete a branch, even if it has not been merged
+Force-delete a branch:
 
-```shell
+```bash
 git branch -D [branch-name]
 ```
 
-Use `-D` carefully: commits reachable only from that branch may become difficult to recover.
+> **Note:** `-D` can delete a branch even if it has not been merged. Use it carefully.
 
 ## Remote repositories
 
-List configured remotes and their URLs
+Check connected remote repositories:
 
-```shell
+```bash
 git remote -v
 ```
 
-Add a remote repository
+Add a remote repository:
 
-```shell
+```bash
 git remote add origin [url]
 ```
 
-Download remote updates without integrating them into your current branch
+Download updates from remote:
 
-```shell
+```bash
 git fetch origin
 ```
 
-Download updates and integrate them into the current branch
+Download and update your local branch:
 
-```shell
+```bash
 git pull
 ```
 
-Upload commits to the configured remote branch
+Upload commits to GitHub:
 
-```shell
+```bash
 git push
 ```
 
-Push a new branch and set its upstream
+Upload a new branch to GitHub:
 
-```shell
+```bash
 git push -u origin [branch-name]
 ```
 
 ## Undo and recovery
 
-Unstage a file while keeping its working-tree changes
+Remove a file from staging:
 
-```shell
+```bash
 git restore --staged [file]
 ```
 
-Discard unstaged changes in a file
+Undo changes in a file:
 
-```shell
+```bash
 git restore [file]
 ```
 
-Move the current branch back one commit and keep the changes staged
+Undo the last commit and keep changes staged:
 
-```shell
+```bash
 git reset --soft HEAD~1
 ```
 
-Move the current branch back one commit and keep the changes unstaged
+Undo the last commit and keep changes unstaged:
 
-```shell
+```bash
 git reset HEAD~1
 ```
 
-For either command, replace `1` with `N` to move back `N` commits (for example, `HEAD~3` means three commits).
+> **Note:** Replace `1` with `N` to undo multiple commits. For example, `HEAD~3` means three commits.
 
-Permanently discard the latest commit and its changes from the working tree
+Undo the last commit and discard its changes:
 
-```shell
+```bash
 git reset --hard HEAD~1
 ```
 
-**Warning:** `--hard` can permanently discard uncommitted changes. It also removes the selected commits from the current branch.
+> **Warning:** `--hard` can permanently delete uncommitted changes and remove commits from your current branch.
 
-Reset the current branch to match a remote branch
+Reset your branch to match the remote branch:
 
-```shell
+```bash
 git fetch origin
 git reset --hard origin/[branch-name]
 ```
 
-**Warning:** This can discard local commits and uncommitted changes that are not on the remote branch.
+> **Warning:** This can remove local commits and changes that are not on the remote branch.
 
 ## Inspection
 
-View commit history
+View commit history:
 
-```shell
+```bash
 git log
 ```
 
-View a compact commit history
+View a shorter commit history:
 
-```shell
+```bash
 git log --oneline
 ```
 
-View unstaged changes
+View changes that are not staged:
 
-```shell
+```bash
 git diff
 ```
 
-View staged changes
+View changes that are staged:
 
-```shell
+```bash
 git diff --staged
 ```
 
 ## Miscellaneous
 
-Rename the local `master` branch to `main`
+Rename the local `master` branch to `main`:
 
-```shell
+```bash
 git branch -m master main
 ```
 
-Check the installed Git version
+Check the installed Git version:
 
-```shell
+```bash
 git --version
 ```
 
-Add file patterns to `.gitignore` to keep matching untracked files out of Git.
+Add file patterns to `.gitignore` to exclude files from Git tracking.
