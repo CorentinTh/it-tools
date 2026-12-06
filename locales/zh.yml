@@ -117,8 +117,8 @@ tools:
     description: 轻松复制和粘贴Emoji表情符号，并获得每个表情符号的unicode和code points值.
 
   color-converter:
-    title: Color 选择器
-    description: 在不同格式（十六进制、rgb、hsl和css名称）之间转换颜色
+    title: 颜色转换器
+    description: 在不同格式（十六进制、RGB、HSL 和 CSS 颜色名称）之间转换颜色
   bcrypt:
     title: 加密
     description: 使用bcrypt对文本字符串进行哈希和比较。Bcrypt是一个基于Blowfish密码的密码哈希函数。
@@ -144,8 +144,8 @@ tools:
     description: Git是一种去中心化的版本管理软件。使用此备忘单，您可以快速访问最常见的git命令.
 
   slugify-string:
-    title: 打乱字符串
-    description: 确保字符串 url、文件名和 id 安全。
+    title: Slugify 字符串
+    description: 将字符串转换为安全的 URL、文件名和 ID。
 
   encryption:
     title: 加密/解密文本
@@ -188,7 +188,7 @@ tools:
 
   toml-to-yaml:
     title: TOML 到 YAML
-    description: Parse and convert TOML to YAML.
+    description: 解析 TOML 并将其转换为 YAML。
 
   math-evaluator:
     title: 数学计算器
@@ -219,8 +219,8 @@ tools:
     description: 更改字符串的大小写并在不同格式之间进行选择
 
   html-entities:
-    title: 转义html实体
-    description: 转义或unescape html实体（将<、>、&、“和\'替换为其html版本）
+    title: 转义 HTML 实体
+    description: 转义或反转义 HTML 实体（将 <、>、&、“ 和 \' 等字符替换为对应的 HTML 实体）
 
   json-prettify:
     title: JSON美化和格式化
@@ -350,8 +350,8 @@ tools:
     description: 通用唯一标识符（UUID）是一个128位数字，用于标识计算机系统中的信息。可能的UUID数量为16^32，即2^128或约3.4x10^38（这是一个很大的数字！）。
 
   ipv4-address-converter:
-    title: Ipv4地址转换器
-    description: 在ipv6中，将ip地址转换为十进制、二进制、十六进制或事件
+    title: IPv4 地址转换器
+    description: 将 IP 地址转换为十进制、二进制、十六进制，甚至其 IPv6 表示形式。
 
   text-statistics:
     title: 文本统计
