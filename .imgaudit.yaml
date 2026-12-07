@@ -1,0 +1,8 @@
+# Advisory-only configuration: report findings without failing CI.
+fail-on: none
+
+# Ignore images this project publishes itself (Docker Hub and GHCR), including
+# tags and digests built from the repository's own Dockerfile.
+ignore-images:
+  - corentinth/it-tools*
+  - ghcr.io/corentinth/it-tools*
