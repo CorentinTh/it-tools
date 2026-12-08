@@ -94,6 +94,7 @@ function setHead(html, { title, description, canonical }) {
   output = replaceMeta(output, 'property', 'og:url', canonicalUrl);
   output = replaceMeta(output, 'property', 'og:title', title);
   output = replaceMeta(output, 'property', 'og:description', description);
+  output = replaceMeta(output, 'property', 'og:type', 'website');
   output = replaceMeta(output, 'name', 'twitter:title', title);
   output = replaceMeta(output, 'name', 'twitter:description', description);
   output = output.replace(
@@ -102,6 +103,54 @@ function setHead(html, { title, description, canonical }) {
   );
 
   return output;
+}
+
+function addStructuredData(html, tool, guide) {
+  if (!guide) {
+    return html;
+  }
+
+  const canonicalUrl = `${siteUrl}${tool.path}`;
+  const data = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebApplication',
+        name: guide.seoTitle,
+        url: canonicalUrl,
+        description: guide.seoDescription,
+        applicationCategory: 'DeveloperApplication',
+        operatingSystem: 'Any',
+        browserRequirements: 'Requires JavaScript and a modern web browser',
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+        },
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: guide.faq.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.answer,
+          },
+        })),
+      },
+    ],
+  };
+  const json = JSON.stringify(data).replaceAll('<', '\\u003c');
+  const cleanHtml = html.replace(
+    /\s*<script id="tool-structured-data" type="application\/ld\+json">[\s\S]*?<\/script>/gi,
+    '',
+  );
+
+  return cleanHtml.replace(
+    '</head>',
+    `    <script id="tool-structured-data" type="application/ld+json">${json}</script>\n  </head>`,
+  );
 }
 
 function addPrerenderStyles(html) {
@@ -287,13 +336,20 @@ const homeHtml = injectContent(
 await writeRoute('/', homeHtml);
 
 for (const tool of tools) {
+  const guide = guides[tool.path];
+  const title = guide?.seoTitle ? `${guide.seoTitle} | WowToolbar` : `${tool.title} | WowToolbar`;
+  const description = guide?.seoDescription ?? tool.description;
   const html = injectContent(
-    setHead(baseHtml, {
-      title: `${tool.title} - WowToolbar`,
-      description: tool.description,
-      canonical: tool.path,
-    }),
-    renderTool(tool, relatedToolsFor(tool, tools), guides[tool.path]),
+    addStructuredData(
+      setHead(baseHtml, {
+        title,
+        description,
+        canonical: tool.path,
+      }),
+      tool,
+      guide,
+    ),
+    renderTool(tool, relatedToolsFor(tool, tools), guide),
   );
 
   await writeRoute(tool.path, html);

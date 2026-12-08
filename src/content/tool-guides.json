@@ -1,5 +1,7 @@
 {
   "/uuid-generator": {
+    "seoTitle": "UUID v4 Generator Online – Free & Private",
+    "seoDescription": "Generate random RFC 4122 UUID v4 identifiers online for databases, APIs, tests, and distributed systems. Free, private, and processed in your browser.",
     "intro": "Generate RFC 4122 UUIDs for database records, API resources, test fixtures, and distributed systems without installing a package.",
     "howTo": [
       "Choose the UUID version required by your application.",
@@ -25,6 +27,8 @@
     ]
   },
   "/json-prettify": {
+    "seoTitle": "JSON Formatter & Validator Online",
+    "seoDescription": "Format, beautify, and validate JSON online with clear indentation and useful syntax feedback. Your JSON stays private and is processed in your browser.",
     "intro": "Format, validate, and inspect JSON with indentation that makes nested objects and arrays easier to read and debug.",
     "howTo": [
       "Paste JSON into the editor.",
@@ -50,6 +54,8 @@
     ]
   },
   "/base64-string-converter": {
+    "seoTitle": "Base64 Encoder & Decoder Online",
+    "seoDescription": "Encode text to Base64 or decode Base64 to readable text online. A fast, free, browser-based converter for APIs, credentials, and configuration data.",
     "intro": "Encode plain text as Base64 or decode Base64 back to readable text for data transport, debugging, and configuration work.",
     "howTo": ["Choose encode or decode mode.", "Paste the source text or Base64 value.", "Copy the converted output."],
     "example": { "title": "Base64 example", "input": "WowToolbar", "output": "V293VG9vbGJhcg==" },
@@ -71,6 +77,8 @@
     ]
   },
   "/jwt-parser": {
+    "seoTitle": "JWT Decoder & Token Parser Online",
+    "seoDescription": "Decode JWT headers and payload claims online to inspect expiration, issuer, audience, and authentication data. Tokens are processed locally in your browser.",
     "intro": "Decode a JSON Web Token to inspect its header and payload while troubleshooting authentication and authorization flows.",
     "howTo": [
       "Paste the complete JWT into the input.",
@@ -96,6 +104,8 @@
     ]
   },
   "/bcrypt": {
+    "seoTitle": "Bcrypt Hash Generator & Checker Online",
+    "seoDescription": "Generate bcrypt password hashes or compare a password with an existing bcrypt hash online. Choose the cost factor and process test values in your browser.",
     "intro": "Hash a password with bcrypt or compare a password against an existing bcrypt hash during development and testing.",
     "howTo": [
       "Choose hash or compare mode.",
@@ -121,6 +131,8 @@
     ]
   },
   "/hash-text": {
+    "seoTitle": "Text Hash Generator – SHA-256, SHA-1 & MD5",
+    "seoDescription": "Generate SHA-256, SHA-1, SHA-512, MD5, and other text hashes online. Compare content integrity with fast, private, browser-based processing.",
     "intro": "Calculate common text digests such as SHA-256 to check integrity, compare content, and reproduce application hashes.",
     "howTo": [
       "Enter the source text exactly as it should be hashed.",
@@ -142,6 +154,8 @@
     ]
   },
   "/qrcode-generator": {
+    "seoTitle": "QR Code Generator Online – Free Download",
+    "seoDescription": "Create a QR code from a URL or text online, customize its size, test the preview, and download the result. Free and generated locally in your browser.",
     "intro": "Create a QR code from a URL or short text value and download it for testing, print, presentations, or product materials.",
     "howTo": [
       "Enter the URL or text to encode.",
@@ -171,6 +185,8 @@
     ]
   },
   "/date-converter": {
+    "seoTitle": "Unix Timestamp Converter – UTC & Local Time",
+    "seoDescription": "Convert Unix timestamps to readable UTC and local dates, or turn dates into seconds and milliseconds. Free online conversion with browser-only processing.",
     "intro": "Convert Unix timestamps and readable dates while checking local and UTC representations during development and incident analysis.",
     "howTo": [
       "Enter a timestamp or select a date and time.",
@@ -192,6 +208,8 @@
     ]
   },
   "/regex-tester": {
+    "seoTitle": "Regex Tester Online – Test Patterns Instantly",
+    "seoDescription": "Test regular expressions against sample text online, adjust flags, and inspect matches instantly. Your patterns and text remain private in your browser.",
     "intro": "Test a regular expression against sample text and see matches immediately before using the pattern in an application.",
     "howTo": [
       "Enter the regular expression without surrounding delimiters unless the tool requests them.",
@@ -217,6 +235,8 @@
     ]
   },
   "/password-strength-analyser": {
+    "seoTitle": "Password Strength Checker Online",
+    "seoDescription": "Check password strength online and identify predictable patterns or weaknesses before use. Analysis runs locally, and your password is not uploaded.",
     "intro": "Estimate password strength and identify predictable patterns so you can improve a test password before using it.",
     "howTo": [
       "Enter a sample password.",
@@ -242,6 +262,8 @@
     ]
   },
   "/rsa-key-pair-generator": {
+    "seoTitle": "RSA Key Pair Generator Online",
+    "seoDescription": "Generate RSA public and private key pairs online for development and testing. Choose a key size and create keys locally without uploading them.",
     "intro": "Generate an RSA public and private key pair for development, interoperability tests, and learning about asymmetric cryptography.",
     "howTo": [
       "Choose the key size required by the target system.",
@@ -267,6 +289,8 @@
     ]
   },
   "/otp-generator": {
+    "seoTitle": "TOTP & HOTP Generator and Validator Online",
+    "seoDescription": "Generate and validate TOTP or HOTP one-time passwords online for development and testing. Secrets and codes are processed locally in your browser.",
     "intro": "Generate and validate time-based or counter-based one-time passwords while testing two-factor authentication integrations.",
     "howTo": [
       "Choose TOTP or HOTP and enter a test secret.",
@@ -292,6 +316,8 @@
     ]
   },
   "/yaml-to-json-converter": {
+    "seoTitle": "YAML to JSON Converter Online",
+    "seoDescription": "Convert YAML to formatted JSON online for configuration, APIs, and development workflows. Fast, free, and processed privately in your browser.",
     "intro": "Convert YAML configuration into JSON for APIs, tooling, validation, and applications that do not accept YAML.",
     "howTo": [
       "Paste valid YAML into the input editor.",
@@ -317,6 +343,8 @@
     ]
   },
   "/json-to-yaml-converter": {
+    "seoTitle": "JSON to YAML Converter Online",
+    "seoDescription": "Convert JSON to readable YAML online for configuration files and developer workflows. Validate the input and process everything privately in your browser.",
     "intro": "Convert JSON data into readable YAML for configuration files, documentation, and systems that prefer YAML syntax.",
     "howTo": [
       "Paste valid JSON into the input editor.",
@@ -342,6 +370,8 @@
     ]
   },
   "/url-encoder": {
+    "seoTitle": "URL Encoder & Decoder Online",
+    "seoDescription": "Encode text for safe use in URLs or decode percent-encoded values online. A fast, free converter that processes your data locally in the browser.",
     "intro": "Encode or decode URL components so reserved characters can be transported safely in query parameters, paths, and redirects.",
     "howTo": [
       "Choose encode or decode mode.",

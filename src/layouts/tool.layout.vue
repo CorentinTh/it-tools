@@ -6,22 +6,37 @@ import type { HeadObject } from '@vueuse/head';
 import BaseLayout from './base.layout.vue';
 import FavoriteButton from '@/components/FavoriteButton.vue';
 import ToolSeoGuide from '@/components/ToolSeoGuide.vue';
+import guides from '@/content/tool-guides.json';
 import type { Tool } from '@/tools/tools.types';
 
 const route = useRoute();
 
+type GuideMetadata = {
+  seoTitle: string;
+  seoDescription: string;
+};
+
+const guideMetadata = computed(() => (guides as Record<string, GuideMetadata | undefined>)[route.path]);
+const pageTitle = computed(() =>
+  guideMetadata.value?.seoTitle
+    ? `${guideMetadata.value.seoTitle} | WowToolbar`
+    : `${String(route.meta.name)} | WowToolbar`,
+);
+const pageDescription = computed(() => guideMetadata.value?.seoDescription ?? String(route.meta.description ?? ''));
+const canonicalUrl = computed(() => `https://wowtoolbar.com${route.path}`);
+
 const head = computed<HeadObject>(() => ({
-  title: `${route.meta.name} - WowToolbar`,
+  title: pageTitle.value,
   link: [
     {
       rel: 'canonical',
-      href: `https://wowtoolbar.com${route.path}`,
+      href: canonicalUrl.value,
     },
   ],
   meta: [
     {
       name: 'description',
-      content: route.meta?.description as string,
+      content: pageDescription.value,
     },
     {
       name: 'keywords',
@@ -29,15 +44,27 @@ const head = computed<HeadObject>(() => ({
     },
     {
       property: 'og:title',
-      content: `${route.meta.name} - WowToolbar`,
+      content: pageTitle.value,
     },
     {
       property: 'og:description',
-      content: route.meta?.description as string,
+      content: pageDescription.value,
     },
     {
       property: 'og:url',
-      content: `https://wowtoolbar.com${route.path}`,
+      content: canonicalUrl.value,
+    },
+    {
+      property: 'og:type',
+      content: 'website',
+    },
+    {
+      name: 'twitter:title',
+      content: pageTitle.value,
+    },
+    {
+      name: 'twitter:description',
+      content: pageDescription.value,
     },
   ],
 }));

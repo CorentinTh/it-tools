@@ -2,6 +2,8 @@
 import guides from '@/content/tool-guides.json';
 
 type Guide = {
+  seoTitle: string;
+  seoDescription: string;
   intro: string;
   howTo: string[];
   example: { title: string; input: string; output: string };
