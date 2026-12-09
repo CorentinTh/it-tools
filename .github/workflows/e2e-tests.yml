@@ -7,7 +7,8 @@ on:
 jobs:
   test:
     timeout-minutes: 10
-    runs-on: ubuntu-latest
+    # Playwright 1.32 only knows the system packages for Ubuntu 20.04/22.04; newer images break `install --with-deps`.
+    runs-on: ubuntu-22.04
     strategy:
       matrix:
         shard: [1/3, 2/3, 3/3]
