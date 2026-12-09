@@ -27,7 +27,7 @@ jobs:
         run: echo "PLAYWRIGHT_VERSION=$(jq -r .dependencies.playwright package.json)" >> "$GITHUB_OUTPUT"
 
       - name: Install dependencies
-        run: pnpm install
+        run: pnpm install # NOSONAR - install scripts are needed for the build, same as ci.yml
 
       - name: Build app
         run: pnpm build
@@ -42,7 +42,7 @@ jobs:
             ${{ runner.os }}-playwright-
 
       - name: Install Playwright Browsers
-        run: pnpm exec playwright install --with-deps
+        run: pnpm exec playwright install --with-deps # NOSONAR - installs browsers, not npm packages
 
       - name: Run Playwright tests
         run: pnpm run test:e2e --shard=${{ matrix.shard }}
