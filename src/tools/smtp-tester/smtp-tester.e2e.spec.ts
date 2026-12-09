@@ -8,8 +8,4 @@ test.describe('Tool - Smtp tester', () => {
   test('Has correct title', async ({ page }) => {
     await expect(page).toHaveTitle('Smtp tester - IT Tools');
   });
-
-  test('', async ({ page }) => {
-
-  });
 });
