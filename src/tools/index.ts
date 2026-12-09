@@ -161,7 +161,7 @@ export const toolsByCategory: ToolCategory[] = [
       emailNormalizer,
       regexTester,
       regexMemo,
-      smtpTester
+      smtpTester,
     ],
   },
   {

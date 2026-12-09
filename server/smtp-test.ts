@@ -86,7 +86,8 @@ export async function runSmtpTest(input: unknown, onLog?: (line: string) => void
   const attempt = async () => {
     // One connection does everything: sendMail connects and authenticates itself,
     // so we only call verify() when no email is requested.
-    const transporter = nodemailer.createTransport({
+    // Plain or opportunistic-TLS SMTP is intentional: users test servers in the mode they choose.
+    const transporter = nodemailer.createTransport({ // NOSONAR
       ...transportOptions({ ...req, port: Number(req.port) }),
       logger: createLogger(add, startedAt),
     });
