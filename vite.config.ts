@@ -15,12 +15,52 @@ import { VitePWA } from 'vite-plugin-pwa';
 import markdown from 'vite-plugin-vue-markdown';
 import svgLoader from 'vite-svg-loader';
 import { configDefaults } from 'vitest/config';
+import type { Connect, Plugin } from 'vite';
+import { runSmtpTest } from './server/smtp-test';
 
 const baseUrl = process.env.BASE_URL ?? '/';
 
 // https://vitejs.dev/config/
+// Serves POST /api/smtp-test from `vite` (dev) and `vite preview`.
+const smtpTestMiddleware: Connect.NextHandleFunction = (req, res, next) => {
+  if (req.url !== '/api/smtp-test' || req.method !== 'POST') {
+    return next();
+  }
+  let raw = '';
+  req.on('data', (chunk) => {
+    raw += chunk;
+  });
+  req.on('end', async () => {
+    let body: unknown;
+    try {
+      body = JSON.parse(raw);
+    }
+    catch {
+      body = undefined;
+    }
+    // NDJSON stream: one {type:'log'} line per step, then a final {type:'result'} line.
+    res.setHeader('Content-Type', 'application/x-ndjson');
+    res.setHeader('Cache-Control', 'no-cache');
+    const send = (obj: object) => res.write(`${JSON.stringify(obj)}\n`);
+    const result = await runSmtpTest(body, line => send({ type: 'log', line }));
+    send({ type: 'result', ...result });
+    res.end();
+  });
+};
+
+const smtpTestApi: Plugin = {
+  name: 'smtp-test-api',
+  configureServer(server) {
+    server.middlewares.use(smtpTestMiddleware);
+  },
+  configurePreviewServer(server) {
+    server.middlewares.use(smtpTestMiddleware);
+  },
+};
+
 export default defineConfig({
   plugins: [
+    smtpTestApi,
     VueI18n({
       runtimeOnly: true,
       jitCompilation: true,
