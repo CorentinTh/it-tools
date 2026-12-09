@@ -1,8 +1,18 @@
 <script setup lang="ts">
-import { IconHeart, IconInfoCircle } from '@tabler/icons-vue';
+import { IconHeart, IconInfoCircle, IconMessageCircle } from '@tabler/icons-vue';
+import { useRoute } from 'vue-router';
+import { buildFeedbackEmailUrl } from '@/config/feedback';
+
+const route = useRoute();
+const feedbackUrl = computed(() => buildFeedbackEmailUrl(route.fullPath));
 </script>
 
 <template>
+  <c-tooltip tooltip="Send feedback" position="bottom">
+    <c-button circle variant="text" :href="feedbackUrl" aria-label="Send feedback by email">
+      <n-icon size="23" :component="IconMessageCircle" />
+    </c-button>
+  </c-tooltip>
   <c-tooltip tooltip="Support WowToolbar" position="bottom">
     <c-button circle variant="text" to="/support" aria-label="Support WowToolbar">
       <n-icon size="23" :component="IconHeart" />

@@ -1,7 +1,12 @@
 <script setup lang="ts">
 import { useHead } from '@vueuse/head';
+import { useRoute } from 'vue-router';
+import { buildFeedbackEmailUrl } from '@/config/feedback';
 
 useHead({ title: 'About - WowToolbar' });
+
+const route = useRoute();
+const feedbackUrl = computed(() => buildFeedbackEmailUrl(route.fullPath));
 
 const aboutContent = `# About WowToolbar
 
@@ -23,6 +28,10 @@ The interface is designed to stay quick, distraction-free, and useful across des
       <span>Support WowToolbar</span>
       <small>Help fund maintenance and new utilities →</small>
     </RouterLink>
+    <a class="feedback-cta" :href="feedbackUrl">
+      <span>Send feedback</span>
+      <small>Report a problem or suggest a new utility</small>
+    </a>
   </div>
 </template>
 
@@ -32,7 +41,8 @@ The interface is designed to stay quick, distraction-free, and useful across des
   margin: 50px auto 80px;
 }
 
-.support-cta {
+.support-cta,
+.feedback-cta {
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -51,5 +61,9 @@ The interface is designed to stay quick, distraction-free, and useful across des
   small {
     color: #789097;
   }
+}
+
+.feedback-cta {
+  margin-top: 14px;
 }
 </style>
