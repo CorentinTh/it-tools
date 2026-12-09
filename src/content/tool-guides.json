@@ -1,0 +1,399 @@
+{
+  "/uuid-generator": {
+    "seoTitle": "UUID v4 Generator Online – Free & Private",
+    "seoDescription": "Generate random RFC 4122 UUID v4 identifiers online for databases, APIs, tests, and distributed systems. Free, private, and processed in your browser.",
+    "intro": "Generate RFC 4122 UUIDs for database records, API resources, test fixtures, and distributed systems without installing a package.",
+    "howTo": [
+      "Choose the UUID version required by your application.",
+      "Select how many identifiers you need.",
+      "Generate the UUIDs, then copy the complete list."
+    ],
+    "example": { "title": "UUID v4 example", "input": "Version 4", "output": "550e8400-e29b-41d4-a716-446655440000" },
+    "useCases": [
+      "Create database primary keys",
+      "Prepare test data and fixtures",
+      "Assign identifiers across distributed services"
+    ],
+    "privacy": "UUID generation runs in your browser. Generated identifiers are not sent to WowToolbar.",
+    "faq": [
+      {
+        "question": "Which UUID version should I use?",
+        "answer": "UUID v4 is a common choice for random identifiers. Use another version only when your system requires its specific format or semantics."
+      },
+      {
+        "question": "Is a UUID a secret?",
+        "answer": "No. A UUID is an identifier, not a password or access token, and should not be used as the only security control."
+      }
+    ]
+  },
+  "/json-prettify": {
+    "seoTitle": "JSON Formatter & Validator Online",
+    "seoDescription": "Format, beautify, and validate JSON online with clear indentation and useful syntax feedback. Your JSON stays private and is processed in your browser.",
+    "intro": "Format, validate, and inspect JSON with indentation that makes nested objects and arrays easier to read and debug.",
+    "howTo": [
+      "Paste JSON into the editor.",
+      "Review any syntax error and correct the highlighted area.",
+      "Copy the formatted result when the document is valid."
+    ],
+    "example": {
+      "title": "Formatting example",
+      "input": "{\"name\":\"WowToolbar\",\"free\":true}",
+      "output": "{\n  \"name\": \"WowToolbar\",\n  \"free\": true\n}"
+    },
+    "useCases": ["Inspect API responses", "Review configuration files", "Debug malformed JSON payloads"],
+    "privacy": "The JSON you paste is processed locally in your browser and is not uploaded to WowToolbar.",
+    "faq": [
+      {
+        "question": "Does formatting change JSON values?",
+        "answer": "No. Formatting changes whitespace and indentation only; keys and values remain the same."
+      },
+      {
+        "question": "Why is my JSON invalid?",
+        "answer": "Common causes include trailing commas, single-quoted strings, comments, or missing quotation marks around property names."
+      }
+    ]
+  },
+  "/base64-string-converter": {
+    "seoTitle": "Base64 Encoder & Decoder Online",
+    "seoDescription": "Encode text to Base64 or decode Base64 to readable text online. A fast, free, browser-based converter for APIs, credentials, and configuration data.",
+    "intro": "Encode plain text as Base64 or decode Base64 back to readable text for data transport, debugging, and configuration work.",
+    "howTo": ["Choose encode or decode mode.", "Paste the source text or Base64 value.", "Copy the converted output."],
+    "example": { "title": "Base64 example", "input": "WowToolbar", "output": "V293VG9vbGJhcg==" },
+    "useCases": [
+      "Inspect encoded API fields",
+      "Prepare Basic Auth credentials",
+      "Embed small text values in configuration"
+    ],
+    "privacy": "Encoding and decoding happen in your browser. Your text is not sent to WowToolbar.",
+    "faq": [
+      {
+        "question": "Is Base64 encryption?",
+        "answer": "No. Base64 is a reversible encoding and does not protect confidential data."
+      },
+      {
+        "question": "Why does Base64 end with equals signs?",
+        "answer": "Equals signs are padding characters used to complete the final four-character block."
+      }
+    ]
+  },
+  "/jwt-parser": {
+    "seoTitle": "JWT Decoder & Token Parser Online",
+    "seoDescription": "Decode JWT headers and payload claims online to inspect expiration, issuer, audience, and authentication data. Tokens are processed locally in your browser.",
+    "intro": "Decode a JSON Web Token to inspect its header and payload while troubleshooting authentication and authorization flows.",
+    "howTo": [
+      "Paste the complete JWT into the input.",
+      "Inspect the decoded header and payload claims.",
+      "Verify sensitive decisions with your server-side signature validation."
+    ],
+    "example": {
+      "title": "Common claims",
+      "input": "A JWT containing sub, iat, and exp",
+      "output": "Subject, issued-at time, and expiration time"
+    },
+    "useCases": ["Debug login sessions", "Check token expiration", "Inspect OAuth and OpenID Connect claims"],
+    "privacy": "The token is decoded in your browser. Avoid sharing active tokens, and remember that decoding does not verify the signature.",
+    "faq": [
+      {
+        "question": "Does decoding verify a JWT?",
+        "answer": "No. A server must validate the signature, issuer, audience, expiration, and other required claims before trusting it."
+      },
+      {
+        "question": "Is a JWT payload encrypted?",
+        "answer": "Usually not. Standard JWT payloads are Base64URL encoded and can be read by anyone who has the token."
+      }
+    ]
+  },
+  "/bcrypt": {
+    "seoTitle": "Bcrypt Hash Generator & Checker Online",
+    "seoDescription": "Generate bcrypt password hashes or compare a password with an existing bcrypt hash online. Choose the cost factor and process test values in your browser.",
+    "intro": "Hash a password with bcrypt or compare a password against an existing bcrypt hash during development and testing.",
+    "howTo": [
+      "Choose hash or compare mode.",
+      "Enter the test password and select an appropriate cost when hashing.",
+      "Copy the hash or review the comparison result."
+    ],
+    "example": {
+      "title": "Bcrypt workflow",
+      "input": "A test password with cost 12",
+      "output": "A salted $2b$ bcrypt hash"
+    },
+    "useCases": ["Test password-storage integrations", "Validate migrated hashes", "Understand bcrypt cost settings"],
+    "privacy": "Processing runs locally, but you should still use test values rather than real account passwords.",
+    "faq": [
+      {
+        "question": "Why is the hash different each time?",
+        "answer": "Bcrypt generates a random salt, so the same password normally produces a different valid hash on every run."
+      },
+      {
+        "question": "Can a bcrypt hash be decrypted?",
+        "answer": "No. Verification works by hashing the candidate password and comparing the result, not by decrypting the stored hash."
+      }
+    ]
+  },
+  "/hash-text": {
+    "seoTitle": "Text Hash Generator – SHA-256, SHA-1 & MD5",
+    "seoDescription": "Generate SHA-256, SHA-1, SHA-512, MD5, and other text hashes online. Compare content integrity with fast, private, browser-based processing.",
+    "intro": "Calculate common text digests such as SHA-256 to check integrity, compare content, and reproduce application hashes.",
+    "howTo": [
+      "Enter the source text exactly as it should be hashed.",
+      "Select the required hash algorithm.",
+      "Copy the hexadecimal digest."
+    ],
+    "example": { "title": "SHA-256 example", "input": "hello", "output": "2cf24dba5fb0a30e26e83b2ac5b9e29e..." },
+    "useCases": ["Compare text integrity", "Reproduce API signing inputs", "Create deterministic content fingerprints"],
+    "privacy": "Hashing is performed in your browser. The source text is not uploaded to WowToolbar.",
+    "faq": [
+      {
+        "question": "Which hash should I choose?",
+        "answer": "SHA-256 is a sensible general-purpose integrity hash. Follow the exact algorithm required by the system you are integrating with."
+      },
+      {
+        "question": "Should I hash passwords with SHA-256?",
+        "answer": "No. Passwords should use a dedicated slow password-hashing function such as Argon2, scrypt, or bcrypt with a unique salt."
+      }
+    ]
+  },
+  "/qrcode-generator": {
+    "seoTitle": "QR Code Generator Online – Free Download",
+    "seoDescription": "Create a QR code from a URL or text online, customize its size, test the preview, and download the result. Free and generated locally in your browser.",
+    "intro": "Create a QR code from a URL or short text value and download it for testing, print, presentations, or product materials.",
+    "howTo": [
+      "Enter the URL or text to encode.",
+      "Adjust size and error correction if needed.",
+      "Scan the preview, then download the QR code."
+    ],
+    "example": {
+      "title": "URL QR code",
+      "input": "https://wowtoolbar.com",
+      "output": "A scannable QR image for the URL"
+    },
+    "useCases": [
+      "Share a website on print material",
+      "Open test links on a phone",
+      "Encode contact or event information"
+    ],
+    "privacy": "The QR image is generated locally in your browser. Its content is not submitted to WowToolbar.",
+    "faq": [
+      {
+        "question": "What error correction level should I use?",
+        "answer": "Medium is suitable for most uses. Choose a higher level if the code may be partially covered or damaged."
+      },
+      {
+        "question": "Why is my QR code difficult to scan?",
+        "answer": "Keep strong contrast, preserve the quiet margin, avoid excessive data, and test at the final printed size."
+      }
+    ]
+  },
+  "/date-converter": {
+    "seoTitle": "Unix Timestamp Converter – UTC & Local Time",
+    "seoDescription": "Convert Unix timestamps to readable UTC and local dates, or turn dates into seconds and milliseconds. Free online conversion with browser-only processing.",
+    "intro": "Convert Unix timestamps and readable dates while checking local and UTC representations during development and incident analysis.",
+    "howTo": [
+      "Enter a timestamp or select a date and time.",
+      "Choose seconds or milliseconds when using Unix time.",
+      "Copy the representation and timezone you need."
+    ],
+    "example": { "title": "Unix epoch example", "input": "0 seconds", "output": "1970-01-01 00:00:00 UTC" },
+    "useCases": ["Read timestamps from logs", "Prepare API date parameters", "Compare UTC and local times"],
+    "privacy": "Date conversion runs entirely in your browser and does not transmit the values you enter.",
+    "faq": [
+      {
+        "question": "Is my timestamp in seconds or milliseconds?",
+        "answer": "Modern millisecond timestamps are usually 13 digits; second timestamps are usually 10 digits for current dates."
+      },
+      {
+        "question": "Why does the displayed time differ by hours?",
+        "answer": "The same instant can display differently in UTC and your local timezone. Check which timezone the source system uses."
+      }
+    ]
+  },
+  "/regex-tester": {
+    "seoTitle": "Regex Tester Online – Test Patterns Instantly",
+    "seoDescription": "Test regular expressions against sample text online, adjust flags, and inspect matches instantly. Your patterns and text remain private in your browser.",
+    "intro": "Test a regular expression against sample text and see matches immediately before using the pattern in an application.",
+    "howTo": [
+      "Enter the regular expression without surrounding delimiters unless the tool requests them.",
+      "Set flags such as global or case-insensitive.",
+      "Paste representative test text and review every match."
+    ],
+    "example": {
+      "title": "Email-like pattern",
+      "input": "Pattern: \\b[\\w.%+-]+@[\\w.-]+\\.[A-Za-z]{2,}\\b",
+      "output": "Matches email-like strings in the sample text"
+    },
+    "useCases": ["Validate extraction patterns", "Debug search-and-replace rules", "Learn how flags and groups behave"],
+    "privacy": "Patterns and test text remain in your browser and are not uploaded to WowToolbar.",
+    "faq": [
+      {
+        "question": "Why does my regex work in one language but not another?",
+        "answer": "Regex engines differ in supported syntax, flags, escaping, and Unicode behavior. Match the pattern to your target runtime."
+      },
+      {
+        "question": "Can regex fully validate every email address?",
+        "answer": "A practical pattern can catch obvious errors, but confirmation mail is the reliable way to prove that an address is usable."
+      }
+    ]
+  },
+  "/password-strength-analyser": {
+    "seoTitle": "Password Strength Checker Online",
+    "seoDescription": "Check password strength online and identify predictable patterns or weaknesses before use. Analysis runs locally, and your password is not uploaded.",
+    "intro": "Estimate password strength and identify predictable patterns so you can improve a test password before using it.",
+    "howTo": [
+      "Enter a sample password.",
+      "Review the estimated strength and specific feedback.",
+      "Increase length and unpredictability, then test again."
+    ],
+    "example": {
+      "title": "Improvement example",
+      "input": "Summer2026!",
+      "output": "Use a longer, unique passphrase with less predictable words and dates"
+    },
+    "useCases": ["Review password-policy usability", "Teach safer password creation", "Compare test passphrases"],
+    "privacy": "Analysis happens locally, but use a representative test value rather than a password that protects a real account.",
+    "faq": [
+      {
+        "question": "What makes a password strong?",
+        "answer": "Length, uniqueness, and unpredictability matter most. A password manager can generate and store a different password for every account."
+      },
+      {
+        "question": "Does a high score guarantee safety?",
+        "answer": "No. Strength estimates cannot detect reuse, phishing, malware, or a compromised service. Enable multi-factor authentication where possible."
+      }
+    ]
+  },
+  "/rsa-key-pair-generator": {
+    "seoTitle": "RSA Key Pair Generator Online",
+    "seoDescription": "Generate RSA public and private key pairs online for development and testing. Choose a key size and create keys locally without uploading them.",
+    "intro": "Generate an RSA public and private key pair for development, interoperability tests, and learning about asymmetric cryptography.",
+    "howTo": [
+      "Choose the key size required by the target system.",
+      "Generate the key pair in your browser.",
+      "Store the private key securely and share only the public key."
+    ],
+    "example": {
+      "title": "Key-pair workflow",
+      "input": "2048-bit RSA",
+      "output": "PEM-encoded public and private keys"
+    },
+    "useCases": ["Test signing and verification", "Prepare development credentials", "Check PEM format compatibility"],
+    "privacy": "Key generation runs locally. For production secrets, follow your organization’s approved key-management process and prefer hardware-backed generation when required.",
+    "faq": [
+      {
+        "question": "Which key can I share?",
+        "answer": "Share the public key. The private key must remain confidential and should never be pasted into messages or source control."
+      },
+      {
+        "question": "What RSA key size should I choose?",
+        "answer": "2048 bits is widely supported for many current uses. Follow the security standard and compatibility requirements of your specific system."
+      }
+    ]
+  },
+  "/otp-generator": {
+    "seoTitle": "TOTP & HOTP Generator and Validator Online",
+    "seoDescription": "Generate and validate TOTP or HOTP one-time passwords online for development and testing. Secrets and codes are processed locally in your browser.",
+    "intro": "Generate and validate time-based or counter-based one-time passwords while testing two-factor authentication integrations.",
+    "howTo": [
+      "Choose TOTP or HOTP and enter a test secret.",
+      "Match the digits, period, counter, and hash algorithm to your system.",
+      "Compare the generated code before the time window changes."
+    ],
+    "example": {
+      "title": "Typical TOTP setup",
+      "input": "6 digits, 30-second period, SHA-1",
+      "output": "A short-lived six-digit code"
+    },
+    "useCases": ["Debug authenticator app setup", "Validate server OTP settings", "Test clock-skew handling"],
+    "privacy": "OTP calculations run in your browser. Never expose the secret for a real production account.",
+    "faq": [
+      {
+        "question": "Why does my TOTP code not match?",
+        "answer": "Check the secret, algorithm, digit count, period, and device clock. Even small clock differences can move a device into another time window."
+      },
+      {
+        "question": "Is the current OTP enough to recover the secret?",
+        "answer": "A single code should not reveal a strong secret, but the shared secret itself must be protected like a password."
+      }
+    ]
+  },
+  "/yaml-to-json-converter": {
+    "seoTitle": "YAML to JSON Converter Online",
+    "seoDescription": "Convert YAML to formatted JSON online for configuration, APIs, and development workflows. Fast, free, and processed privately in your browser.",
+    "intro": "Convert YAML configuration into JSON for APIs, tooling, validation, and applications that do not accept YAML.",
+    "howTo": [
+      "Paste valid YAML into the input editor.",
+      "Review any indentation or syntax error.",
+      "Copy the generated JSON output."
+    ],
+    "example": {
+      "title": "Configuration example",
+      "input": "name: WowToolbar\nfree: true",
+      "output": "{\n  \"name\": \"WowToolbar\",\n  \"free\": true\n}"
+    },
+    "useCases": ["Convert deployment configuration", "Prepare API request bodies", "Inspect YAML data types"],
+    "privacy": "Conversion is performed locally in your browser. Configuration content is not uploaded to WowToolbar.",
+    "faq": [
+      {
+        "question": "Why did a YAML value change type?",
+        "answer": "Some YAML parsers interpret unquoted values as booleans, numbers, null, or dates. Quote values that must remain strings."
+      },
+      {
+        "question": "Are YAML comments preserved?",
+        "answer": "No. JSON has no comment syntax, so comments are normally removed during conversion."
+      }
+    ]
+  },
+  "/json-to-yaml-converter": {
+    "seoTitle": "JSON to YAML Converter Online",
+    "seoDescription": "Convert JSON to readable YAML online for configuration files and developer workflows. Validate the input and process everything privately in your browser.",
+    "intro": "Convert JSON data into readable YAML for configuration files, documentation, and systems that prefer YAML syntax.",
+    "howTo": [
+      "Paste valid JSON into the input editor.",
+      "Correct any reported JSON syntax errors.",
+      "Copy the generated YAML output."
+    ],
+    "example": {
+      "title": "Configuration example",
+      "input": "{\"name\":\"WowToolbar\",\"free\":true}",
+      "output": "name: WowToolbar\nfree: true"
+    },
+    "useCases": ["Create YAML configuration", "Translate API examples", "Make nested data easier to review"],
+    "privacy": "Your JSON is converted in the browser and is not sent to WowToolbar.",
+    "faq": [
+      {
+        "question": "Will the converted YAML behave exactly like the JSON?",
+        "answer": "The data structure should match, but a receiving application may apply its own YAML schema and type rules."
+      },
+      {
+        "question": "Does YAML require quotes around strings?",
+        "answer": "Not always, but quotes prevent ambiguous values such as yes, no, null, dates, and numeric-looking identifiers from being reinterpreted."
+      }
+    ]
+  },
+  "/url-encoder": {
+    "seoTitle": "URL Encoder & Decoder Online",
+    "seoDescription": "Encode text for safe use in URLs or decode percent-encoded values online. A fast, free converter that processes your data locally in the browser.",
+    "intro": "Encode or decode URL components so reserved characters can be transported safely in query parameters, paths, and redirects.",
+    "howTo": [
+      "Choose encode or decode mode.",
+      "Paste the complete value or individual URL component.",
+      "Copy the converted result and test it in its final context."
+    ],
+    "example": {
+      "title": "Query-value example",
+      "input": "hello world & tools",
+      "output": "hello%20world%20%26%20tools"
+    },
+    "useCases": ["Build query parameters", "Inspect redirect URLs", "Debug percent-encoded API values"],
+    "privacy": "Encoding and decoding take place locally in your browser. Entered URLs are not requested or uploaded.",
+    "faq": [
+      {
+        "question": "Should I encode a complete URL or each parameter?",
+        "answer": "Usually encode each dynamic component separately. Encoding an entire URL can also encode separators that the browser needs to interpret."
+      },
+      {
+        "question": "Why is a space sometimes a plus sign?",
+        "answer": "Form encoding commonly represents spaces as plus signs, while general percent encoding uses %20."
+      }
+    ]
+  }
+}
