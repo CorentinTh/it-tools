@@ -6,6 +6,7 @@ const projectRoot = process.cwd();
 const distDirectory = join(projectRoot, 'dist');
 const toolsDirectory = join(projectRoot, 'src', 'tools');
 const guidesFile = join(projectRoot, 'src', 'content', 'tool-guides.json');
+const articlesFile = join(projectRoot, 'src', 'content', 'guides.json');
 const siteUrl = 'https://wowtoolbar.com';
 
 const escapeHtml = (value) =>
@@ -211,6 +212,7 @@ function renderHome(tools) {
       <h2>Explore all developer tools</h2>
       <ul>${renderLinks(tools)}</ul>
     </nav>
+    <p><a href="/guides">Browse developer guides</a></p>
   </main>`;
 }
 
@@ -323,6 +325,7 @@ function renderSitemap(paths) {
 
 const tools = await loadTools();
 const guides = JSON.parse(await readFile(guidesFile, 'utf8'));
+const articles = JSON.parse(await readFile(articlesFile, 'utf8'));
 const baseHtml = addPrerenderStyles(await readFile(join(distDirectory, 'index.html'), 'utf8'));
 
 const homeHtml = injectContent(
@@ -334,6 +337,51 @@ const homeHtml = injectContent(
   renderHome(tools),
 );
 await writeRoute('/', homeHtml);
+
+const guidesDescription = 'Practical developer guides for JSON, Base64, JWT, timestamps, and TOTP.';
+const articleLinks = articles.map((article) => ({
+  path: `/guides/${article.slug}`,
+  title: article.title,
+}));
+await writeRoute(
+  '/guides',
+  injectContent(
+    setHead(baseHtml, {
+      title: 'Developer Guides - WowToolbar',
+      description: guidesDescription,
+      canonical: '/guides',
+    }),
+    `<main class="seo-prerendered-content">
+      <h1>Practical guides for everyday developer tasks.</h1>
+      <p>${guidesDescription}</p>
+      <ul>${renderLinks(articleLinks)}</ul>
+    </main>`,
+  ),
+);
+
+for (const article of articles) {
+  const path = `/guides/${article.slug}`;
+  const sections = article.sections.map(({ heading, body }) =>
+    `<section><h2>${escapeHtml(heading)}</h2><p>${escapeHtml(body)}</p></section>`,
+  ).join('');
+  await writeRoute(
+    path,
+    injectContent(
+      setHead(baseHtml, {
+        title: `${article.title} | WowToolbar`,
+        description: article.description,
+        canonical: path,
+      }),
+      `<main class="seo-prerendered-content">
+        <p><a href="/guides">All guides</a></p>
+        <h1>${escapeHtml(article.title)}</h1>
+        <p>${escapeHtml(article.description)}</p>
+        ${sections}
+        <p><a href="${escapeHtml(article.toolPath)}">Open the related WowToolbar tool</a></p>
+      </main>`,
+    ),
+  );
+}
 
 for (const tool of tools) {
   const guide = guides[tool.path];
@@ -396,7 +444,7 @@ const notFoundHtml = injectContent(
 );
 await writeFile(join(distDirectory, '404.html'), notFoundHtml, 'utf8');
 
-const indexablePaths = ['/', '/about', '/support', ...tools.map((tool) => tool.path)];
+const indexablePaths = ['/', '/about', '/support', '/guides', ...articleLinks.map(({ path }) => path), ...tools.map((tool) => tool.path)];
 await writeFile(join(distDirectory, 'sitemap.xml'), renderSitemap(indexablePaths), 'utf8');
 
 console.log(
