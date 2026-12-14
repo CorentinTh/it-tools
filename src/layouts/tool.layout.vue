@@ -5,20 +5,66 @@ import type { HeadObject } from '@vueuse/head';
 
 import BaseLayout from './base.layout.vue';
 import FavoriteButton from '@/components/FavoriteButton.vue';
+import ToolSeoGuide from '@/components/ToolSeoGuide.vue';
+import guides from '@/content/tool-guides.json';
 import type { Tool } from '@/tools/tools.types';
 
 const route = useRoute();
 
+type GuideMetadata = {
+  seoTitle: string;
+  seoDescription: string;
+};
+
+const guideMetadata = computed(() => (guides as Record<string, GuideMetadata | undefined>)[route.path]);
+const pageTitle = computed(() =>
+  guideMetadata.value?.seoTitle
+    ? `${guideMetadata.value.seoTitle} | WowToolbar`
+    : `${String(route.meta.name)} | WowToolbar`,
+);
+const pageDescription = computed(() => guideMetadata.value?.seoDescription ?? String(route.meta.description ?? ''));
+const canonicalUrl = computed(() => `https://wowtoolbar.com${route.path}`);
+
 const head = computed<HeadObject>(() => ({
-  title: `${route.meta.name} - IT Tools`,
+  title: pageTitle.value,
+  link: [
+    {
+      rel: 'canonical',
+      href: canonicalUrl.value,
+    },
+  ],
   meta: [
     {
       name: 'description',
-      content: route.meta?.description as string,
+      content: pageDescription.value,
     },
     {
       name: 'keywords',
       content: ((route.meta.keywords ?? []) as string[]).join(','),
+    },
+    {
+      property: 'og:title',
+      content: pageTitle.value,
+    },
+    {
+      property: 'og:description',
+      content: pageDescription.value,
+    },
+    {
+      property: 'og:url',
+      content: canonicalUrl.value,
+    },
+    {
+      property: 'og:type',
+      content: 'website',
+    },
+    {
+      name: 'twitter:title',
+      content: pageTitle.value,
+    },
+    {
+      name: 'twitter:description',
+      content: pageDescription.value,
     },
   ],
 }));
@@ -55,6 +101,8 @@ const toolDescription = computed<string>(() => t(`tools.${i18nKey.value}.descrip
     <div class="tool-content">
       <slot />
     </div>
+
+    <ToolSeoGuide :path="route.path" />
   </BaseLayout>
 </template>
 

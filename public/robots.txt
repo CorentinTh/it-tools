@@ -1,2 +1,4 @@
 User-agent: *
 Disallow:
+
+Sitemap: https://wowtoolbar.com/sitemap.xml
