@@ -1,15 +1,10 @@
 <script setup lang="ts">
 import { parse as parseYaml } from 'yaml';
+import { yamlToJson } from './yaml-to-json.service';
 import type { UseValidationRule } from '@/composable/validation';
 import { isNotThrowing } from '@/utils/boolean';
-import { withDefaultOnError } from '@/utils/defaults';
 
-function transformer(value: string) {
-  return withDefaultOnError(() => {
-    const obj = parseYaml(value, { merge: true });
-    return obj ? JSON.stringify(obj, null, 3) : '';
-  }, '');
-}
+const transformer = yamlToJson;
 
 const rules: UseValidationRule<string>[] = [
   {
