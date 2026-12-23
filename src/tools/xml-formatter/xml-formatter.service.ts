@@ -8,6 +8,10 @@ function cleanRawXml(rawXml: string): string {
 }
 
 function formatXml(rawXml: string, options?: XMLFormatterOptions): string {
+  if (!isValidXML(rawXml)) {
+    return '';
+  }
+
   return withDefaultOnError(() => xmlFormat(cleanRawXml(rawXml), options) ?? '', '');
 }
 
@@ -19,8 +23,8 @@ function isValidXML(rawXml: string): boolean {
   }
 
   try {
-    xmlFormat(cleanedRawXml);
-    return true;
+    const document = new DOMParser().parseFromString(cleanedRawXml, 'application/xml');
+    return document.getElementsByTagName('parsererror').length === 0;
   }
   catch (e) {
     return false;
