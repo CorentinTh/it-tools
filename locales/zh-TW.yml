@@ -1,0 +1,394 @@
+home:
+  categories:
+    newestTools: 最新工具
+    favoriteTools: '你的最愛工具'
+    allTools: '所有工具'
+    favoritesDndToolTip: '拖放以重新排序最愛'
+  subtitle: '開發者實用工具'
+  toggleMenu: '切換選單'
+  home: 首頁
+  uiLib: 'UI 函式庫'
+  support: '支持 IT-Tools 開發'
+  buyMeACoffee: '請我喝杯咖啡'
+  follow:
+    title: '喜歡 it-tools 嗎？'
+    p1: '在'
+    githubRepository: 'IT-Tools GitHub 儲存庫'
+    p2: '給我們一顆星，或在'
+    twitterXAccount: 'IT-Tools X 帳號'
+    thankYou: '謝謝你！'
+  nav:
+    github: 'GitHub 儲存庫'
+    githubRepository: 'IT-Tools GitHub 儲存庫'
+    twitterX: 'X 帳號'
+    twitterXAccount: 'IT Tools X 帳號'
+    about: '關於 IT-Tools'
+    aboutLabel: '關於'
+    darkMode: '深色模式'
+    lightMode: '淺色模式'
+    mode: '切換深色／淺色模式'
+about:
+  content: >
+    # 關於 IT-Tools
+
+    這個精美的網站由 [Corentin Thomasset](https://corentin.tech?utm_source=it-tools&utm_medium=about) 用 ❤ 製作，匯集了對開發者和 IT 從業人員有用的工具。如果你覺得它有用，歡迎分享給你認為也會覺得有用的人，也別忘了把它加入書籤列！
+
+    IT Tools 是開源的（採用 GPL-3.0 授權）而且免費，未來也會一直免費，但託管和續訂網域需要花我的錢。如果你想支持我的工作、鼓勵我新增更多工具，請考慮[贊助我](https://www.buymeacoffee.com/cthmsst)。
+
+    ## 技術
+
+    IT Tools 使用 Vue.js（Vue 3）搭配 Naive UI 元件庫製作，由 Vercel 託管並持續部署。部分工具使用了第三方開源函式庫，完整清單可以在儲存庫的 [package.json](https://github.com/CorentinTh/it-tools/blob/main/package.json) 檔案中找到。
+
+    ## 發現錯誤？缺少某個工具？
+
+    如果你需要的工具目前不在這裡，而且你認為它會有用，歡迎在 GitHub 儲存庫的 [issues 區](https://github.com/CorentinTh/it-tools/issues/new/choose)提交功能請求。
+
+    如果你發現了錯誤，或有東西不如預期運作，請在 GitHub 儲存庫的 [issues 區](https://github.com/CorentinTh/it-tools/issues/new/choose)提交錯誤報告。
+
+404:
+  notFound: '404 找不到頁面'
+  sorry: '抱歉，這個頁面似乎不存在'
+  maybe: '也許是快取在搞鬼，試試強制重新整理？'
+  backHome: '返回首頁'
+favoriteButton:
+  remove: '從最愛移除'
+  add: '加入最愛'
+toolCard:
+  new: 新
+search:
+  label: 搜尋
+tools:
+  categories:
+    favorite-tools: '你的最愛工具'
+    crypto: 加密
+    converter: 轉換器
+    web: 網頁
+    images and videos: '圖片與影片'
+    development: 開發
+    network: 網路
+    math: 數學
+    measurement: 測量
+    text: 文字
+    data: 資料
+
+  password-strength-analyser:
+    title: 密碼強度分析器
+    description: 使用這個僅在用戶端運作的密碼強度分析與破解時間估算工具，了解你的密碼強度。
+
+  chronometer:
+    title: 碼錶
+    description: 監測某件事的持續時間。基本上就是一個具備基本碼錶功能的碼錶。
+
+  token-generator:
+    title: 權杖產生器
+    description: 使用你想要的字元產生隨機字串，可包含大寫或小寫字母、數字和／或符號。
+
+    uppercase: 大寫字母 (ABC...)
+    lowercase: 小寫字母 (abc...)
+    numbers: 數字 (123...)
+    symbols: 符號 (!-;...)
+    length: 長度
+    tokenPlaceholder: '權杖...'
+    copied: 權杖已複製到剪貼簿
+    button:
+      copy: 複製
+      refresh: 重新整理
+  percentage-calculator:
+    title: 百分比計算器
+    description: 輕鬆計算從一個值到另一個值的百分比，或從百分比計算出值。
+
+  svg-placeholder-generator:
+    title: SVG 預留位置產生器
+    description: 產生 SVG 圖片，作為應用程式中的預留位置使用。
+
+  json-to-csv:
+    title: JSON 轉 CSV
+    description: 將 JSON 轉換為 CSV，並自動偵測標頭。
+
+  camera-recorder:
+    title: 相機錄影機
+    description: 使用網路攝影機或相機拍照或錄影。
+
+  keycode-info:
+    title: 按鍵代碼資訊
+    description: 查詢任何按下按鍵的 JavaScript keycode、code、位置和修飾鍵。
+
+  emoji-picker:
+    title: 表情符號選擇器
+    description: 輕鬆複製貼上表情符號，並取得每個表情符號的 Unicode 和碼點值。
+
+  color-converter:
+    title: 顏色轉換器
+    description: 在不同格式之間轉換顏色（hex、rgb、hsl 和 CSS 名稱）
+
+  bcrypt:
+    title: Bcrypt
+    description: 使用 bcrypt 對文字字串進行雜湊和比對。Bcrypt 是一種基於 Blowfish 密碼的密碼雜湊函式。
+
+  crontab-generator:
+    title: Crontab 產生器
+    description: 驗證並產生 crontab，並取得 cron 排程的人類可讀描述。
+
+  http-status-codes:
+    title: HTTP 狀態碼
+    description: 所有 HTTP 狀態碼的清單、名稱及其含義。
+
+  sql-prettify:
+    title: SQL 美化與格式化
+    description: 線上格式化並美化你的 SQL 查詢（支援各種 SQL 方言）。
+
+  benchmark-builder:
+    title: 效能測試建立器
+    description: 使用這個非常簡單的線上效能測試建立器，輕鬆比較任務的執行時間。
+
+  git-memo:
+    title: Git 速查表
+    description: Git 是一個分散式版本管理軟體。透過這份速查表，你可以快速存取最常用的 Git 指令。
+
+  slugify-string:
+    title: Slugify 字串
+    description: 讓字串對 URL、檔名和 ID 安全。
+
+  encryption:
+    title: 加密／解密文字
+    description: 使用 AES、TripleDES、Rabbit 或 RC4 等加密演算法加密明文並解密密文。
+
+  random-port-generator:
+    title: 隨機連接埠產生器
+    description: 產生「已知」連接埠（0-1023）範圍之外的隨機連接埠號碼。
+
+  yaml-prettify:
+    title: YAML 美化與格式化
+    description: 將你的 YAML 字串美化成友善、易讀的格式。
+
+  eta-calculator:
+    title: ETA 計算器
+    description: 一個 ETA（預計到達時間）計算器，用於確定任務的約略結束時間，例如檔案下載的結束時間和持續時間。
+
+  roman-numeral-converter:
+    title: 羅馬數字轉換器
+    description: 將羅馬數字轉換為數字，並將數字轉換為羅馬數字。
+
+  hmac-generator:
+    title: Hmac 產生器
+    description: 使用密鑰和你喜歡的雜湊函式，計算基於雜湊的訊息驗證碼（HMAC）。
+
+  bip39-generator:
+    title: BIP39 通關密語產生器
+    description: 從現有或隨機的助記詞產生 BIP39 通關密語，或從通關密語取得助記詞。
+
+  base64-file-converter:
+    title: Base64 檔案轉換器
+    description: 將字串、檔案或圖片轉換為其 base64 表示形式。
+
+  list-converter:
+    title: 清單轉換器
+    description: 這個工具可以處理欄位式資料，並對每一列套用各種變更（轉置、加入前綴和後綴、反轉清單、排序清單、小寫值、截斷值）。
+
+  base64-string-converter:
+    title: Base64 字串編碼器／解碼器
+    description: 簡單地將字串編碼和解碼為其 base64 表示形式。
+
+  toml-to-yaml:
+    title: TOML 轉 YAML
+    description: 解析並將 TOML 轉換為 YAML。
+
+  math-evaluator:
+    title: 數學運算器
+    description: 一個用於計算數學運算式的計算器。你可以使用 sqrt、cos、sin、abs 等函式。
+
+  json-to-yaml-converter:
+    title: JSON 轉 YAML 轉換器
+    description: 使用這個簡單的線上即時轉換器，將 JSON 轉換為 YAML。
+
+  url-parser:
+    title: URL 解析器
+    description: 將 URL 解析為其各個組成部分（通訊協定、來源、參數、連接埠、使用者名稱-密碼、...）
+
+  iban-validator-and-parser:
+    title: IBAN 驗證器與解析器
+    description: 驗證並解析 IBAN 號碼。檢查 IBAN 是否有效，並取得國家、BBAN、是否為 QR-IBAN 以及 IBAN 友善格式。
+
+  user-agent-parser:
+    title: User-agent 解析器
+    description: 從 user-agent 字串偵測並解析瀏覽器、引擎、作業系統、CPU 和裝置類型／型號。
+
+  numeronym-generator:
+    title: Numeronym 產生器
+    description: Numeronym 是用數字組成縮寫的單字。例如「i18n」是「internationalization」的 numeronym，其中 18 代表第一個 i 和最後一個 n 之間的字母數。
+
+  case-converter:
+    title: 大小寫轉換器
+    description: 轉換字串的大小寫，並在不同格式之間選擇
+
+  html-entities:
+    title: 跳脫 HTML 實體
+    description: 跳脫或還原 HTML 實體（將 <、>、&、" 和 ' 等字元替換為其 HTML 版本）
+
+  json-prettify:
+    title: JSON 美化與格式化
+    description: 將你的 JSON 字串美化成友善、易讀的格式。
+
+  docker-run-to-docker-compose-converter:
+    title: Docker run 轉 Docker compose 轉換器
+    description: 將「docker run」指令轉換為 docker-compose 檔案！
+
+  mac-address-lookup:
+    title: MAC 位址查詢
+    description: 透過 MAC 位址查詢裝置的廠商和製造商。
+
+  mime-types:
+    title: MIME 類型
+    description: 將 MIME 類型轉換為檔案副檔名，反之亦然。
+
+  toml-to-json:
+    title: TOML 轉 JSON
+    description: 解析並將 TOML 轉換為 JSON。
+
+  lorem-ipsum-generator:
+    title: Lorem ipsum 產生器
+    description: Lorem ipsum 是印刷和排版業界使用的預留位置文字，通常用於示範文件或字體的視覺形式，而不依賴有意義的內容
+
+  qrcode-generator:
+    title: QR Code 產生器
+    description: 為 URL（或純文字）產生並下載 QR code，並自訂背景和前景顏色。
+
+  wifi-qrcode-generator:
+    title: WiFi QR Code 產生器
+    description: 產生並下載 QR code，以便快速連接 WiFi 網路。
+
+  xml-formatter:
+    title: XML 格式化器
+    description: 將你的 XML 字串美化成友善、易讀的格式。
+
+  temperature-converter:
+    title: 溫度轉換器
+    description: Kelvin、Celsius、Fahrenheit、Rankine、Delisle、Newton、Réaumur 和 Rømer 的溫度轉換。
+
+  chmod-calculator:
+    title: Chmod 計算器
+    description: 使用這個線上 chmod 計算器，計算你的 chmod 權限和指令。
+
+  rsa-key-pair-generator:
+    title: RSA 金鑰對產生器
+    description: 產生一對新的隨機 RSA 私鑰和公鑰 pem 憑證。
+
+  html-wysiwyg-editor:
+    title: HTML 所見即所得編輯器
+    description: 線上、功能豐富的所見即所得 HTML 編輯器，可立即產生內容的原始碼。
+
+  yaml-to-toml:
+    title: YAML 轉 TOML
+    description: 解析並將 YAML 轉換為 TOML。
+
+  mac-address-generator:
+    title: MAC 位址產生器
+    description: 輸入數量和前綴。MAC 位址將以你選擇的大小寫產生（大寫或小寫）
+
+  json-diff:
+    title: JSON 差異比較
+    description: 比較兩個 JSON 物件並取得它們之間的差異。
+
+  jwt-parser:
+    title: JWT 解析器
+    description: 解析並解碼你的 JSON Web Token（jwt），並顯示其內容。
+
+  date-converter:
+    title: 日期時間轉換器
+    description: 將日期和時間轉換為各種不同格式
+
+  phone-parser-and-formatter:
+    title: 電話解析器與格式化器
+    description: 解析、驗證和格式化電話號碼。取得電話號碼的資訊，例如國家代碼、類型等。
+
+  ipv4-subnet-calculator:
+    title: IPv4 子網路計算器
+    description: 解析你的 IPv4 CIDR 區塊，並取得關於子網路的所有資訊。
+
+  og-meta-generator:
+    title: Open graph meta 產生器
+    description: 為你的網站產生 open-graph 和社群 HTML meta 標籤。
+
+  ipv6-ula-generator:
+    title: IPv6 ULA 產生器
+    description: 根據 RFC4193 為你的網路產生自己的本機、不可路由 IP 位址。
+
+  hash-text:
+    title: 文字雜湊
+    description: '使用你需要的函式對文字字串進行雜湊：MD5、SHA1、SHA256、SHA224、SHA512、SHA384、SHA3 或 RIPEMD160'
+
+  json-to-toml:
+    title: JSON 轉 TOML
+    description: 解析並將 JSON 轉換為 TOML。
+
+  device-information:
+    title: 裝置資訊
+    description: 取得你目前裝置的資訊（螢幕尺寸、像素比例、user agent、...）
+
+  pdf-signature-checker:
+    title: PDF 簽章檢查器
+    description: 驗證 PDF 檔案的簽章。已簽署的 PDF 檔案包含一個或多個簽章，可用於確定檔案內容自簽署以來是否被更改。
+
+  json-minify:
+    title: JSON 壓縮器
+    description: 透過移除不必要的空白來壓縮和精簡你的 JSON。
+
+  ulid-generator:
+    title: ULID 產生器
+    description: 產生隨機的通用唯一字典序可排序識別碼（ULID）。
+
+  string-obfuscator:
+    title: 字串混淆器
+    description: 混淆字串（例如秘密、IBAN 或權杖），使其可分享和可識別，而不洩露其內容。
+
+  base-converter:
+    title: 整數進位轉換器
+    description: 在不同進位之間轉換數字（十進位、十六進位、二進位、八進位、base64、...）
+
+  yaml-to-json-converter:
+    title: YAML 轉 JSON 轉換器
+    description: 使用這個簡單的線上即時轉換器，將 YAML 轉換為 JSON。
+
+  uuid-generator:
+    title: UUID 產生器
+    description: 通用唯一識別碼（UUID）是一個 128 位元數字，用於識別電腦系統中的資訊。可能的 UUID 數量為 16^32，即 2^128 或約 3.4x10^38（非常多！）
+
+  ipv4-address-converter:
+    title: IPv4 位址轉換器
+    description: 將 IP 位址轉換為十進位、二進位、十六進位，甚至 IPv6 表示形式。
+
+  text-statistics:
+    title: 文字統計
+    description: 取得關於文字的資訊、字元數、單字數、其位元組大小、...
+
+  text-to-nato-alphabet:
+    title: 文字轉 NATO 字母
+    description: 將文字轉換為 NATO 語音字母以便口頭傳輸。
+
+  basic-auth-generator:
+    title: Basic auth 產生器
+    description: 從使用者名稱和密碼產生 base64 basic auth 標頭。
+
+  text-to-unicode:
+    title: 文字轉 Unicode
+    description: 將文字解析並轉換為 unicode，反之亦然
+
+  ipv4-range-expander:
+    title: IPv4 範圍擴展器
+    description: 給定起始和結束 IPv4 位址，這個工具會計算出有效的 IPv4 子網路及其 CIDR 表示法。
+
+  text-diff:
+    title: 文字差異比較
+    description: 比較兩個文字並查看它們之間的差異。
+
+  otp-generator:
+    title: OTP 代碼產生器
+    description: 為多因素驗證產生和驗證基於時間的 OTP（一次性密碼）。
+
+  url-encoder:
+    title: 編碼／解碼 URL 格式字串
+    description: 將文字編碼為 URL 編碼格式（也稱為「百分比編碼」），或從中解碼。
+
+  text-to-binary:
+    title: 文字轉 ASCII 二進位
+    description: 將文字轉換為其 ASCII 二進位表示形式，反之亦然。
