@@ -46,6 +46,24 @@ describe('list-converter', () => {
       expect(convert('', options)).toEqual('');
     });
 
+    it('should trim before removing duplicates and sorting', () => {
+      const options: ConvertOptions = {
+        separator: ', ',
+        trimItems: true,
+        removeDuplicates: true,
+        itemPrefix: '',
+        itemSuffix: '',
+        listPrefix: '',
+        listSuffix: '',
+        reverseList: false,
+        sortList: 'asc',
+        lowerCase: false,
+        keepLineBreaks: false,
+      };
+      expect(convert('apple\napple \nbanana', options)).toEqual('apple, banana');
+      expect(convert(' zebra\napple\nmango', { ...options, removeDuplicates: false })).toEqual('apple, mango, zebra');
+    });
+
     it('should keep line breaks', () => {
       const options: ConvertOptions = {
         separator: '',
