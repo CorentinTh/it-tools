@@ -2,17 +2,17 @@
 const { availableLocales, locale } = useI18n();
 
 const localesLong: Record<string, string> = {
-  en: 'English',
-  de: 'Deutsch',
-  es: 'Español',
-  fr: 'Français',
-  no: 'Norwegian',
-  pt: 'Português',
-  ru: 'Русский',
-  uk: 'Українська',
-  zh: '中文',
+  'en': 'English',
+  'de': 'Deutsch',
+  'es': 'Español',
+  'fr': 'Français',
+  'no': 'Norwegian',
+  'pt': 'Português',
+  'ru': 'Русский',
+  'uk': 'Українська',
+  'zh': '中文',
   'zh-TW': '繁體中文',
-  vi: 'Tiếng Việt',
+  'vi': 'Tiếng Việt',
 };
 
 const localeOptions = computed(() =>
