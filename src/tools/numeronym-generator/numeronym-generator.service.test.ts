@@ -11,5 +11,12 @@ describe('numeronym-generator service', () => {
     it('a numeronym of a word with 3 letters is the word itself', () => {
       expect(generateNumeronym('abc')).toBe('abc');
     });
+    it('counts Unicode graphemes rather than UTF-16 code units', () => {
+      expect(generateNumeronym('𠮷野家')).toBe('𠮷野家');
+      expect(generateNumeronym('A𠮷BC')).toBe('A2C');
+    });
+    it('keeps decomposed characters together', () => {
+      expect(generateNumeronym('abcde\u0301')).toBe('a3e\u0301');
+    });
   });
 });
