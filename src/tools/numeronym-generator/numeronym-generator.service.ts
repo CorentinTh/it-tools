@@ -1,3 +1,5 @@
+/// <reference lib="es2022.intl" />
+
 export { generateNumeronym };
 
 function splitGraphemes(word: string): string[] {
