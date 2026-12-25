@@ -24,7 +24,19 @@ export function matchRegex(regex: string, text: string, flags: string) {
   const results = [];
   let match = re.exec(text) as RegExpExecArrayWithIndices;
   while (match !== null) {
-    if (re.lastIndex === lastIndex || match[0] === '') {
+    if (match[0] === '') {
+      // Empty matches carry no value for the tester, but they must not hide
+      // later non-empty matches (e.g. /a*/ on "baaa" starts with an empty match).
+      if (!re.global || match.index >= text.length) {
+        break;
+      }
+      const isUnicode = re.unicode || re.flags.includes('v');
+      const codePoint = text.codePointAt(match.index) as number;
+      re.lastIndex = match.index + (isUnicode && codePoint > 0xFFFF ? 2 : 1);
+      match = re.exec(text) as RegExpExecArrayWithIndices;
+      continue;
+    }
+    if (re.lastIndex === lastIndex) {
       break;
     }
     const indices = match.indices;
@@ -55,6 +67,9 @@ export function matchRegex(regex: string, text: string, flags: string) {
       groups,
     });
     lastIndex = re.lastIndex;
+    if (!re.global) {
+      break;
+    }
     match = re.exec(text) as RegExpExecArrayWithIndices;
   }
   return results;
