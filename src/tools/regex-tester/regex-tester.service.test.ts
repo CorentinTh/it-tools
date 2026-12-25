@@ -92,6 +92,51 @@ const regexesData = [
       },
     ],
   },
+  {
+    regex: 'a*',
+    text: 'baaa',
+    flags: 'g',
+    result: [
+      {
+        captures: [],
+        groups: [],
+        index: 1,
+        value: 'aaa',
+      },
+    ],
+  },
+  {
+    regex: '\\d*',
+    text: 'ab12',
+    flags: 'g',
+    result: [
+      {
+        captures: [],
+        groups: [],
+        index: 2,
+        value: '12',
+      },
+    ],
+  },
+  {
+    regex: 'x?',
+    text: 'abxx',
+    flags: 'g',
+    result: [
+      {
+        captures: [],
+        groups: [],
+        index: 2,
+        value: 'x',
+      },
+      {
+        captures: [],
+        groups: [],
+        index: 3,
+        value: 'x',
+      },
+    ],
+  },
 ];
 
 describe('regex-tester', () => {
