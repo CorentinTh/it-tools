@@ -1,11 +1,6 @@
 <script setup lang="ts">
-import cronstrue from 'cronstrue';
-import { isValidCron } from 'cron-validator';
+import { describeCronExpression, isCronExpressionValid } from './crontab-generator.service';
 import { useStyleStore } from '@/stores/style.store';
-
-function isCronValid(v: string) {
-  return isValidCron(v, { allowBlankDay: true, alias: true, seconds: true });
-}
 
 const styleStore = useStyleStore();
 
@@ -92,16 +87,11 @@ const helpers = [
   },
 ];
 
-const cronString = computed(() => {
-  if (isCronValid(cron.value)) {
-    return cronstrue.toString(cron.value, cronstrueConfig);
-  }
-  return ' ';
-});
+const cronString = computed(() => describeCronExpression(cron.value, cronstrueConfig));
 
 const cronValidationRules = [
   {
-    validator: (value: string) => isCronValid(value),
+    validator: (value: string) => isCronExpressionValid(value),
     message: 'This cron is invalid',
   },
 ];
