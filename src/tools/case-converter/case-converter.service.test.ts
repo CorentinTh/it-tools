@@ -2,57 +2,25 @@ import { describe, expect, it } from 'vitest';
 import { getCaseConversions } from './case-converter.service';
 
 describe('case-converter service', () => {
-  it.each([
-    {
-      name: 'converts latin text',
-      input: 'hello world',
-      expected: {
-        'Lowercase:': 'hello world',
-        'Uppercase:': 'HELLO WORLD',
-        'Camelcase:': 'helloWorld',
-        'Constantcase:': 'HELLO_WORLD',
-        'Snakecase:': 'hello_world',
-      },
-    },
-    {
-      name: 'converts Cyrillic text instead of dropping it',
-      input: 'привет мир',
-      expected: {
-        'Camelcase:': 'приветМир',
-        'Constantcase:': 'ПРИВЕТ_МИР',
-        'Snakecase:': 'привет_мир',
-        'Pascalcase:': 'ПриветМир',
-      },
-    },
-    {
-      name: 'converts Greek text instead of dropping it',
-      input: 'ΑΒΓ δεζ',
-      expected: {
-        'Camelcase:': 'αβγΔεζ',
-        'Constantcase:': 'ΑΒΓ_ΔΕΖ',
-        'Snakecase:': 'αβγ_δεζ',
-      },
-    },
-    {
-      name: 'keeps CJK words in mixed text',
-      input: 'hello 世界 world',
-      expected: {
-        'Camelcase:': 'hello世界World',
-        'Constantcase:': 'HELLO_世界_WORLD',
-        'Snakecase:': 'hello_世界_world',
-      },
-    },
-    {
-      name: 'keeps combining marks in decomposed text',
-      input: 'cafe\u0301 au lait',
-      expected: {
-        'Snakecase:': 'cafe\u0301_au_lait',
-        'Constantcase:': 'CAFE\u0301_AU_LAIT',
-      },
-    },
-  ])('$name', ({ input, expected }) => {
+  const labels = ['Camelcase:', 'Constantcase:', 'Snakecase:', 'Lowercase:', 'Uppercase:', 'Pascalcase:'] as const;
+
+  // Each row lists expected results in label order; undefined means that a format is not asserted for that input.
+  const cases = [
+    ['hello world', ['helloWorld', 'HELLO_WORLD', 'hello_world', 'hello world', 'HELLO WORLD']],
+    ['привет мир', ['приветМир', 'ПРИВЕТ_МИР', 'привет_мир', undefined, undefined, 'ПриветМир']],
+    ['ΑΒΓ δεζ', ['αβγΔεζ', 'ΑΒΓ_ΔΕΖ', 'αβγ_δεζ']],
+    ['hello 世界 world', ['hello世界World', 'HELLO_世界_WORLD', 'hello_世界_world']],
+    ['cafe\u0301 au lait', [undefined, 'CAFE\u0301_AU_LAIT', 'cafe\u0301_au_lait']],
+  ] as const;
+
+  it.each(cases)('converts %s', (input, expected) => {
     const formats = Object.fromEntries(getCaseConversions(input).map(({ label, value }) => [label, value]));
 
-    expect(formats).toMatchObject(expected);
+    labels.forEach((label, index) => {
+      const value = expected[index];
+      if (value !== undefined) {
+        expect(formats[label], label).toBe(value);
+      }
+    });
   });
 });
