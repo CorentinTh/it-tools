@@ -16,6 +16,20 @@ const baseConfig = {
   stripRegexp: /[^\p{L}\p{N}\p{M}]+/gu,
 };
 
+const caseConverters = {
+  Camelcase: camelCase,
+  Capitalcase: capitalCase,
+  Constantcase: constantCase,
+  Dotcase: dotCase,
+  Headercase: headerCase,
+  Nocase: noCase,
+  Paramcase: paramCase,
+  Pascalcase: pascalCase,
+  Pathcase: pathCase,
+  Sentencecase: sentenceCase,
+  Snakecase: snakeCase,
+};
+
 export function getCaseConversions(input: string) {
   return [
     {
@@ -26,50 +40,10 @@ export function getCaseConversions(input: string) {
       label: 'Uppercase:',
       value: input.toLocaleUpperCase(),
     },
-    {
-      label: 'Camelcase:',
-      value: camelCase(input, baseConfig),
-    },
-    {
-      label: 'Capitalcase:',
-      value: capitalCase(input, baseConfig),
-    },
-    {
-      label: 'Constantcase:',
-      value: constantCase(input, baseConfig),
-    },
-    {
-      label: 'Dotcase:',
-      value: dotCase(input, baseConfig),
-    },
-    {
-      label: 'Headercase:',
-      value: headerCase(input, baseConfig),
-    },
-    {
-      label: 'Nocase:',
-      value: noCase(input, baseConfig),
-    },
-    {
-      label: 'Paramcase:',
-      value: paramCase(input, baseConfig),
-    },
-    {
-      label: 'Pascalcase:',
-      value: pascalCase(input, baseConfig),
-    },
-    {
-      label: 'Pathcase:',
-      value: pathCase(input, baseConfig),
-    },
-    {
-      label: 'Sentencecase:',
-      value: sentenceCase(input, baseConfig),
-    },
-    {
-      label: 'Snakecase:',
-      value: snakeCase(input, baseConfig),
-    },
+    ...Object.entries(caseConverters).map(([name, convert]) => ({
+      label: `${name}:`,
+      value: convert(input, baseConfig),
+    })),
     {
       label: 'Mockingcase:',
       value: input
