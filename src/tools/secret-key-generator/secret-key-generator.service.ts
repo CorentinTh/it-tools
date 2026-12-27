@@ -10,6 +10,6 @@ export function encodeKey(bytes: Uint8Array, encoding: (typeof encodings)[number
     return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
   }
 
-  const base64 = btoa(String.fromCharCode(...bytes));
-  return encoding === 'Base64' ? base64 : base64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const base64 = btoa(String.fromCodePoint(...bytes));
+  return encoding === 'Base64' ? base64 : base64.replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
 }
