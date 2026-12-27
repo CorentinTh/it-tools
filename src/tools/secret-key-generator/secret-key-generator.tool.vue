@@ -6,7 +6,6 @@ import { encodeKey, encodings, generateKey, sizes } from './secret-key-generator
 
 const bits = ref<(typeof sizes)[number]>(256);
 const encoding = ref<(typeof encodings)[number]>('Hex');
-const docker = ref(false);
 const bytes = shallowRef(generateKey(bits.value));
 
 function regenerate() {
@@ -15,7 +14,7 @@ function regenerate() {
 
 watch(bits, regenerate);
 
-const output = computed(() => (docker.value ? 'SECRET_KEY=' : '') + encodeKey(bytes.value, encoding.value));
+const output = computed(() => encodeKey(bytes.value, encoding.value));
 const { copy } = useCopy({ source: output, text: 'Key copied to clipboard' });
 </script>
 
@@ -36,7 +35,6 @@ const { copy } = useCopy({ source: output, text: 'Key copied to clipboard' });
           </n-radio-button>
         </n-radio-group>
       </n-form-item>
-      <n-checkbox v-model:checked="docker"> Docker .env (SECRET_KEY=…) </n-checkbox>
       <n-input :value="output" type="textarea" readonly autosize spellcheck="false" autocomplete="off" />
       <n-space justify="center">
         <n-button @click="copy()"> Copy </n-button>
