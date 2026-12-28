@@ -94,5 +94,15 @@ describe('token-generator', () => {
       expect(token).toHaveLength(256);
       expect(token).toMatch(/^[a-zA-Z]+$/);
     });
+
+    it('should be able to use every letter of the alphabet', () => {
+      const getUsedCharacters = (token: string) => [...new Set(token)].sort().join('');
+
+      const lowercaseToken = createToken({ withLowercase: true, withUppercase: false, withNumbers: false, withSymbols: false, length: 2000 });
+      const uppercaseToken = createToken({ withLowercase: false, withUppercase: true, withNumbers: false, withSymbols: false, length: 2000 });
+
+      expect(getUsedCharacters(lowercaseToken)).toBe('abcdefghijklmnopqrstuvwxyz');
+      expect(getUsedCharacters(uppercaseToken)).toBe('ABCDEFGHIJKLMNOPQRSTUVWXYZ');
+    });
   });
 });
